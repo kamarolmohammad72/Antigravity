@@ -56,15 +56,41 @@
       margin: 0 auto;
     }
 
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
     h1 {
       font-size: 40px;
       font-weight: 700;
-      text-align: center;
-      margin-bottom: 40px;
+      margin: 0;
       background: linear-gradient(135deg, #a78bfa, #60a5fa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: -1px;
+    }
+    
+    #logoutBtn {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+    
+    #logoutBtn:hover {
+      background: rgba(248, 113, 113, 0.2);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #fca5a5;
     }
 
     #list {
@@ -187,17 +213,34 @@
   </style>
 </head>
 <body>
-
   <div class="container">
-    <h1>All Submissions</h1>
+    <div class="header-container">
+      <h1>All Submissions</h1>
+      <button id="logoutBtn">Log out</button>
+    </div>
     <ul id="list"></ul>
   </div>
 
   <script>
     const list = document.getElementById('list');
-    const URL = 'https://script.google.com/macros/s/AKfycbw30Pj7KxGFnPYpVPCl5xqINtgQdRUdQgym-Vg_9z3k62m5rVJMnwPQlvnzcS2U_L_EDA/exec';
+    const logoutBtn = document.getElementById('logoutBtn');
+    const URL_BASE = 'https://script.google.com/macros/s/AKfycbw30Pj7KxGFnPYpVPCl5xqINtgQdRUdQgym-Vg_9z3k62m5rVJMnwPQlvnzcS2U_L_EDA/exec';
+
+    // Handle logout
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem("token");
+      window.location.href = "login.html";
+    });
 
     async function loadSubmissions() {
+      const token = localStorage.getItem("token");
+      
+      // If no token, redirect to login
+      if (!token) {
+        window.location.href = "login.html";
+        return;
+      }
+      
       list.innerHTML = `
         <li class="status-msg">
           <div class="loading-spinner"></div>
@@ -205,9 +248,18 @@
         </li>
       `;
       
+      const params = new URLSearchParams({ action: "getContacts", token });
+
       try {
-        const res = await fetch(URL);
+        const res = await fetch(URL_BASE + "?" + params.toString());
         const data = await res.json();
+        
+        if (data.ok === false) {
+          // Invalid or expired token
+          localStorage.removeItem("token");
+          window.location.href = "login.html";
+          return;
+        }
         
         list.innerHTML = '';
         
