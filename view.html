@@ -4,83 +4,192 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>All Submissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --primary: #8b5cf6;
+      --bg-color: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.6);
+      --card-hover: rgba(30, 41, 59, 0.8);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f3f4f6;
-      color: #374151;
-      line-height: 1.6;
-      padding: 20px;
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
       margin: 0;
+      min-height: 100vh;
+      padding: 40px 20px;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    body::before, body::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      z-index: -1;
+    }
+    body::before {
+      width: 500px;
+      height: 500px;
+      background: rgba(139, 92, 246, 0.15);
+      top: -100px;
+      left: 10%;
+    }
+    body::after {
+      width: 600px;
+      height: 600px;
+      background: rgba(59, 130, 246, 0.1);
+      bottom: 0;
+      right: 0;
+    }
+
     .container {
-      background: #ffffff;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-      width: 100%;
-      max-width: 600px;
-      margin: 40px auto;
-      box-sizing: border-box;
+      max-width: 700px;
+      margin: 0 auto;
     }
+
     h1 {
-      margin-top: 0;
-      margin-bottom: 24px;
-      font-size: 28px;
-      color: #111827;
-      text-align: center;
+      font-size: 40px;
       font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
     }
+
     #list {
       list-style-type: none;
       padding: 0;
       margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
+
     li {
-      background-color: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
     }
+
+    li::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, #a78bfa, #60a5fa);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    li:hover {
+      transform: translateY(-4px) scale(1.01);
+      background: var(--card-hover);
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+    }
+    
+    li:hover::before {
+      opacity: 1;
+    }
+
     .contact-header {
-      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
+
     .contact-name {
-      font-weight: bold;
-      color: #111827;
-      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      font-size: 20px;
     }
+
     .contact-email {
-      color: #6b7280;
+      color: #a78bfa;
       font-size: 14px;
-      margin-left: 6px;
+      font-weight: 600;
     }
+
     .contact-message {
-      margin: 0 0 12px 0;
-      color: #4b5563;
+      margin: 0 0 16px 0;
+      color: #cbd5e1;
+      font-size: 16px;
+      line-height: 1.6;
       white-space: pre-wrap;
     }
+
     .contact-date {
-      display: block;
+      display: inline-block;
       font-size: 12px;
-      color: #9ca3af;
+      color: #64748b;
+      background: rgba(0,0,0,0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
     }
+
     .status-msg {
       text-align: center;
-      color: #6b7280;
-      font-style: italic;
-      padding: 20px 0;
+      color: var(--text-muted);
+      font-size: 18px;
+      padding: 40px 0;
+      background: none;
+      border: none;
+      box-shadow: none;
     }
+    .status-msg:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .status-msg::before {
+      display: none;
+    }
+
     .error-msg {
-      color: #ef4444;
+      color: #f87171;
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(139, 92, 246, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 15px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h1>All submissions</h1>
+    <h1>All Submissions</h1>
     <ul id="list"></ul>
   </div>
 
@@ -89,17 +198,21 @@
     const URL = 'https://script.google.com/macros/s/AKfycbw30Pj7KxGFnPYpVPCl5xqINtgQdRUdQgym-Vg_9z3k62m5rVJMnwPQlvnzcS2U_L_EDA/exec';
 
     async function loadSubmissions() {
-      // Set initial loading state
-      list.innerHTML = '<li class="status-msg">Loading...</li>';
+      list.innerHTML = `
+        <li class="status-msg">
+          <div class="loading-spinner"></div>
+          <div>Loading submissions...</div>
+        </li>
+      `;
       
       try {
         const res = await fetch(URL);
         const data = await res.json();
         
-        list.innerHTML = ''; // clear loading state
+        list.innerHTML = '';
         
         if (!data.contacts || data.contacts.length === 0) {
-          list.innerHTML = '<li class="status-msg">No submissions yet</li>';
+          list.innerHTML = '<li class="status-msg">✨ No submissions yet</li>';
           return;
         }
         
@@ -126,7 +239,16 @@
           
           const dateSmall = document.createElement('small');
           dateSmall.className = 'contact-date';
-          dateSmall.textContent = contact.created_at || '';
+          
+          if (contact.created_at) {
+            const d = new Date(contact.created_at);
+            dateSmall.textContent = d.toLocaleString('en-US', { 
+              month: 'short', day: 'numeric', year: 'numeric', 
+              hour: 'numeric', minute: '2-digit' 
+            });
+          } else {
+            dateSmall.textContent = 'Unknown date';
+          }
           
           li.appendChild(header);
           li.appendChild(messageP);
@@ -139,7 +261,6 @@
       }
     }
 
-    // Fetch on page load
     loadSubmissions();
   </script>
 </body>
